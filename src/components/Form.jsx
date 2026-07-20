@@ -8,28 +8,21 @@ import {
 
 function Form({
   state,
-  getTask,
-  addTask,
-  updateTask
+  dispatch
 }) {
 
   return (
 
     <Box
       component="form"
-      onSubmit={
-        state.index === -1
-          ? addTask
-          : updateTask
-      }
       sx={{
         display: "flex",
         gap: 2,
+        mb: 4,
         flexDirection: {
           xs: "column",
           sm: "row"
         },
-        mb: 4
       }}
     >
 
@@ -37,28 +30,49 @@ function Form({
         fullWidth
         label="Enter your task"
         variant="outlined"
-        onChange={getTask}
+        onChange={(event) => {
+          dispatch({
+            type: "GET",
+            payload: event.target.value
+          });
+        }}
         value={state.task}
       />
 
       {
-        state.index === -1 ?
+        state.index === -1 
+        
+        ?
 
           <Button
             type="submit"
             variant="contained"
             size="large"
+            onClick={(event) => {
+              event.preventDefault();
+
+              dispatch({
+                type: "ADD"
+              });
+            }}
           >
             Add
           </Button>
 
-          :
+        :
 
           <Button
             type="submit"
             variant="contained"
             color="warning"
             size="large"
+            onClick={(event) => {
+              event.preventDefault();
+
+              dispatch({
+                type: "UPDATE"
+              });
+            }}
           >
             Update
           </Button>

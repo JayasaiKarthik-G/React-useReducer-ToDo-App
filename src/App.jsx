@@ -1,15 +1,15 @@
-import React, { useReducer } from 'react';
+import React, { useReducer } from "react";
 
 import {
   Box,
   Container,
   Typography
-} from '@mui/material';
+} from "@mui/material";
 
-import Reducer from './reducer/Reducer';
+import Reducer from "./reducer/Reducer";
 
-import Form from './components/Form';
-import TodoList from './components/TodoList';
+import Form from "./components/Form";
+import TodoList from "./components/TodoList";
 
 function App() {
 
@@ -24,53 +24,6 @@ function App() {
     index: -1
   });
 
-  // GET INPUT VALUE
-  function getTask(event) {
-
-    dispatch({
-      type: "GET",
-      payload: event.target.value
-    });
-  }
-
-  // ADD TASK
-  function addTask(event) {
-
-    event.preventDefault();
-
-    dispatch({
-      type: "ADD"
-    });
-  }
-
-  // EDIT TASK
-  function editTask(index) {
-
-    dispatch({
-      type: "EDIT",
-      payload: index
-    });
-  }
-
-  // UPDATE TASK
-  function updateTask(event) {
-
-    event.preventDefault();
-
-    dispatch({
-      type: "UPDATE"
-    });
-  }
-
-  // DELETE TASK
-  function deleteTask(index) {
-
-    dispatch({
-      type: "DEL",
-      payload: index
-    });
-  }
-
   return (
 
     <Container maxWidth="md">
@@ -81,7 +34,6 @@ function App() {
           py: 5
         }}
       >
-
         <Typography
           variant="h4"
           fontWeight="bold"
@@ -93,15 +45,12 @@ function App() {
 
         <Form
           state={state}
-          getTask={getTask}
-          addTask={addTask}
-          updateTask={updateTask}
+          dispatch={dispatch}
         />
 
         <TodoList
           state={state}
-          editTask={editTask}
-          deleteTask={deleteTask}
+          dispatch={dispatch}
         />
 
       </Box>

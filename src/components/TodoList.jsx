@@ -11,14 +11,12 @@ import {
 
 function TodoList({
   state,
-  editTask,
-  deleteTask
+  dispatch
 }) {
 
   if (state.list.length === 0) {
 
     return (
-
       <Typography
         variant="h6"
         sx={{
@@ -34,18 +32,14 @@ function TodoList({
   }
 
   return (
-
     <Stack spacing={3}>
-
       {
         state.list.map((item, ind) => {
-
           return (
-
             <Card
               key={ind}
               sx={{
-                borderRadius: 4,
+                borderRadius: 3,
                 transition: "0.3s",
 
                 "&:hover": {
@@ -54,7 +48,6 @@ function TodoList({
                 }
               }}
             >
-
               <CardContent>
 
                 <Box
@@ -70,7 +63,6 @@ function TodoList({
                     }
                   }}
                 >
-
                   <Typography
                     variant="h6"
                     sx={{
@@ -91,12 +83,16 @@ function TodoList({
                       }
                     }}
                   >
-
                     <Button
                       fullWidth
                       variant="contained"
                       color="warning"
-                      onClick={() => editTask(ind)}
+                      onClick={() => {
+                        dispatch({
+                          type: "EDIT",
+                          payload: ind
+                        });
+                      }}
                     >
                       Edit
                     </Button>
@@ -105,7 +101,12 @@ function TodoList({
                       fullWidth
                       variant="contained"
                       color="error"
-                      onClick={() => deleteTask(ind)}
+                      onClick={() => {
+                        dispatch({
+                          type: "DEL",
+                          payload: ind
+                        });
+                      }}
                     >
                       Delete
                     </Button>
@@ -115,12 +116,11 @@ function TodoList({
                 </Box>
 
               </CardContent>
-
+              
             </Card>
           );
         })
       }
-
     </Stack>
   );
 }
