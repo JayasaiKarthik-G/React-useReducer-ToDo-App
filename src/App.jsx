@@ -16,9 +16,9 @@ function App() {
   const [state, dispatch] = useReducer(Reducer, {
     list: [
       "i want to attend office @10am",
-      "i want to eat food @1pm",
-      "i want to meet jagannath @2pm",
-      "i want to attend class @6pm"
+      "i want to submit project assignment @1pm",
+      "i want to prepare for interview @5pm",
+      "i want to complete Redux practice @8pm"
     ],
     task: "",
     index: -1
